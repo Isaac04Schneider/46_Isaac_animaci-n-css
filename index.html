@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Animación Minimalista</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --primary: #38bdf8;
+      --secondary: #a78bfa;
+      --accent: #f1f5f9;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Segoe UI', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--accent);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    header {
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    h1 {
+      font-weight: 300;
+      letter-spacing: 2px;
+    }
+
+    .container {
+      position: relative;
+      width: 200px;
+      height: 200px;
+    }
+
+    .circle {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border: 2px solid var(--primary);
+      border-radius: 50%;
+      animation: rotate 6s linear infinite;
+    }
+
+    .circle::before {
+      content: "";
+      position: absolute;
+      width: 20px;
+      height: 20px;
+      background: var(--secondary);
+      border-radius: 50%;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .circle:nth-child(2) {
+      border-color: var(--secondary);
+      animation-direction: reverse;
+      animation-duration: 4s;
+    }
+
+    .circle:nth-child(3) {
+      border-color: var(--accent);
+      animation-duration: 8s;
+    }
+
+    /* Animación principal */
+    @keyframes rotate {
+      0% {
+        transform: rotate(0deg) scale(1);
+        opacity: 0.7;
+      }
+      50% {
+        transform: rotate(180deg) scale(1.2);
+        opacity: 1;
+      }
+      100% {
+        transform: rotate(360deg) scale(1);
+        opacity: 0.7;
+      }
+    }
+
+    /* Interactividad */
+    .container:hover .circle {
+      animation-play-state: paused;
+      transform: scale(1.3);
+      transition: transform 0.5s ease;
+    }
+
+    footer {
+      margin-top: 40px;
+      font-size: 0.8rem;
+      opacity: 0.6;
+    }
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Animación Orbital</h1>
+    <p>Pasa el mouse para interactuar</p>
+  </header>
+
+  <main>
+    <section class="container">
+      <div class="circle"></div>
+      <div class="circle"></div>
+      <div class="circle"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Proyecto de Animación CSS</p>
+  </footer>
+
+</body>
+</html>
